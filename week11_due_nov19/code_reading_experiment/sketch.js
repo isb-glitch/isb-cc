@@ -52,12 +52,12 @@ function setup() {
   let activeDays = diary.days.filter((d) => d.steps >= diary.goals.steps);
   createP(`${activeDays.length} of ${diary.days.length} days hit ${diary.goals.steps} steps`); //Show active/current day
 
-  metricMenu = createSelect();
-  Object.keys(diary.units).forEach((key) => metricMenu.option(key));
-  metricMenu.selected(metric);
-  metricMenu.changed(() => {
-    metric = metricMenu.value();
-    buildBlooms();
+  metricMenu = createSelect(); //@isb-glitch: dropdown menu for metrics
+  Object.keys(diary.units).forEach((key) => metricMenu.option(key)); //assigning menu options to metric
+  metricMenu.selected(metric); 
+  metricMenu.changed(() => { //update blooms when metric is changed, 
+    metric = metricMenu.value(); 
+    buildBlooms(); //rebuild blooms based on new metric
   });
 
   caption = createP("");//initalize
